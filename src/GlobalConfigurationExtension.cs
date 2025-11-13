@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -78,7 +79,7 @@ namespace Hangfire.Dashboard.Management.v2
 		private static void CreateManagement()
 		{
 			var pageSet = new List<string>();
-			foreach (var pageInfo in JobsHelper.Pages)
+			foreach (var pageInfo in JobsHelper.Pages.OrderBy(p => p.MenuName))
 			{
 				ManagementBasePage.AddCommands(pageInfo.MenuName);
 				if (!pageSet.Contains(pageInfo.MenuName))
